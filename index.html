@@ -28,10 +28,15 @@
         }
     </script>
     <style>
-        .preview-container{cursor:pointer;border-radius:0.25rem;overflow:hidden;border:1px solid #e5e5e5;aspect-ratio:16/9;}
+        html { scroll-behavior: smooth; }
+        /* Fixed: Set border-radius to 0 to touch the walls perfectly */
+        .preview-container{cursor:pointer;border-radius:0;overflow:hidden;border:1px solid #e5e5e5;aspect-ratio:16/9;}
         .preview-video{width:100%;height:100%;object-fit:cover;display:block;}
-        .main-video-player{aspect-ratio:16/9;background-color:#191919;display:flex;align-items:center;justify-content:center;color:white;font-size:1.5rem;font-weight:700;border-radius:0.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,0.1),0 4px 6px -4px rgba(0,0,0,0.1);overflow:hidden;}
+        /* Fixed: Set border-radius to 0 to match Code 1 */
+        .main-video-player{aspect-ratio:16/9;background-color:#191919;display:flex;align-items:center;justify-content:center;color:white;font-size:1.5rem;font-weight:700;border-radius:0;box-shadow:0 10px 15px -3px rgba(0,0,0,0.1);overflow:hidden;}
         .main-video-player iframe{width:100%;height:100%;}
+        .nav-link { transition: all 0.3s ease; border-bottom: 2px solid transparent; }
+        .nav-link:hover { border-bottom: 2px solid #a020f0; color: #a020f0; }
 
         .neon-header{background:#000;padding:6rem 2rem;text-align:center;position:relative;overflow:hidden;}
         .video-text{font-size:clamp(80px,12vw,160px);font-weight:900;color:#fff;letter-spacing:8px;margin:0;text-transform:uppercase;font-family:'Arial Black',Arial,sans-serif;position:relative;z-index:2;}
@@ -44,6 +49,15 @@
     </style>
 </head>
 <body class="bg-portfolio-bg font-sans text-dark-text min-h-screen min-w-[1440px]">
+
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200 py-4 px-12 flex justify-between items-center">
+        <span class="font-black text-2xl tracking-tighter">WAQAS<span class="text-neon-purple-light">VISUALS</span></span>
+        <div class="flex gap-8 font-bold uppercase text-sm tracking-widest">
+            <a href="#longform" class="nav-link">Long Form</a>
+            <a href="#motion" class="nav-link">Motion Graphics</a>
+            <a href="#shortform" class="nav-link">Short Form</a>
+        </div>
+    </nav>
 
     <section class="w-full bg-black text-white min-h-screen flex items-center justify-center px-6">
         <div class="text-center">
@@ -63,82 +77,111 @@
         </div>
     </section>
 
-    <div class="w-full">
-        <div class="bg-card-bg shadow-lg rounded-lg my-10 overflow-hidden">
-
-            <main class="p-12">
-                <section class="mb-10">
-                    <h2 class="text-4xl font-extrabold leading-snug">My Featured Best Video/Motion Reels</h1>
-                    <p class="text-light-text font-medium text-lg mt-1">Showcasing my Motion and Editing work.</p>
-                </section>
-
-                <section class="grid grid-cols-3 gap-4 mb-12 -mx-12">
-                    <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137826429?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-                    <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137826502?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-                    <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137826627?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-                    <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137826719?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-                    <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137826830?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-                    <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137826876?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-                </section>
-
-                <section class="mb-20 -mx-12">
-                    <div class="main-video-player">
-                        <iframe src="https://player.vimeo.com/video/1137833970?autoplay=0&loop=0&muted=0&title=0&byline=0&portrait=0&controls=1&color=9d4edd" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen class="w-full h-full border-0"></iframe>
-                    </div>
-                </section>
-
-                <section class="grid grid-cols-3 gap-4 mb-12 -mx-12">
-                    <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137836771?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-                    <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137836941?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-                    <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137837010?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-                </section>
-
-                <section class="mb-20 -mx-12">
-                    <div class="main-video-player"><iframe src="https://player.vimeo.com/video/1137835152?autoplay=0&loop=0&muted=0&title=0&byline=0&portrait=0&controls=1&color=a020f0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen class="w-full h-full border-0"></iframe></div>
-                </section>
-
-                <section class="mb-20 -mx-12">
-                    <div class="main-video-player"><iframe src="https://player.vimeo.com/video/1138100193?autoplay=0&loop=0&muted=0&title=0&byline=0&portrait=0&controls=1&color=a020f0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen class="w-full h-full border-0"></iframe></div>
-                </section>
-
-                <section class="pt-4 mt-8">
-                    <div class="grid grid-cols-2 gap-8 mb-10">
-                        <div>
-                            <h3 class="text-xl font-bold text-dark-text mb-3 uppercase tracking-wider">Tools 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-text-bottom"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                            </h3>
-                            <div class="space-y-2">
-                                <button class="tool-button bg-adobe-pr"><span class="adobe-logo bg-white text-adobe-pr">Pr</span> Premiere Pro</button>
-                                <button class="tool-button bg-adobe-ae"><span class="adobe-logo bg-white text-adobe-ae">Ae</span> After Effects</button>
-                                <button class="tool-button bg-adobe-ps"><span class="adobe-logo bg-white text-adobe-ps">Ps</span> Photoshop</button>
-                                <button class="tool-button bg-adobe-ai"><span class="adobe-logo bg-white text-adobe-ai">Ai</span> Illustrator</button>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold text-dark-text mb-3 uppercase tracking-wider">Creative Fields
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-text-bottom"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.7a.8.8 0 0 1 1.2.6v7.4a.8.8 0 0 1-1.2.6L12 15V9l4.2-1.3z"/></svg>
-                            </h3>
-                            <div class="space-y-2">
-                                <button class="tool-button bg-gray-700">video Editing</button>
-                                <button class="tool-button bg-gray-700">Motion Graphics</button>
-                                <button class="tool-button bg-gray-700">3D & Collage Animation</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="text-light-text leading-relaxed text-base pt-4 border-t border-gray-200">
-                        <h2 class="text-xl font-bold text-dark-text mb-3">Project Summary</h2>
-                        <p class="mb-4 font-bold text-dark-text">HELLO! Welcome to My Animation Reel</p>
-                        <p class="mb-4">This selection of work showcases a range of projects, from motion graphics for ad campaigns to dynamic explainer videos...</p>
-                    </div>
-                </section>
-            </main>
-
-            <footer class="p-10 border-t border-gray-200 text-center text-sm text-light-text">
-                <p>© 2025 Your Name. All Rights Reserved.</p>
-            </footer>
+  <section id="longform" class="mb-16 scroll-mt-24">
+        <div class="px-12 pt-12">
+            <h3 class="text-3xl font-extrabold text-dark-text mb-8 uppercase tracking-wide border-b-4 border-neon-purple-light inline-block pb-2">Long Form</h3>
         </div>
+                    
+        <div class="mb-12"> <div class="mb-4 px-12">
+                <a href="https://drive.google.com/drive/folders/1E8CuLZlq6y9gDYdLKhWQDUTWIpzxSjP1?usp=drive_link" target="_blank" class="text-sm font-bold text-neon-purple-light hover:underline underline-offset-4 tracking-tight uppercase flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    [ Project File ]
+                </a>
+            </div>
+
+             <section class="mb-20"> <div class="main-video-player">
+                <iframe src="https://player.vimeo.com/video/1166307848?color=9d4edd" allowfullscreen class="w-full h-full border-0"></iframe>
+            </div>
+        </section>
+    </section>
+
+   <section id="motion" class="mb-16 scroll-mt-24">
+    <div class="px-12">
+        <h3 class="text-3xl font-extrabold text-dark-text mb-8 uppercase tracking-wide border-b-4 border-neon-purple-light inline-block pb-2">Motion Graphics</h3>
     </div>
+                    
+                    <section class="grid grid-cols-3 gap-4 mb-12 -mx-12">
+                        <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137826429?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+                        <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137826502?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+                        <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137826627?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+                        <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137826719?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+                        <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137826830?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+                        <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137826876?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&background=1" class="preview-video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+                    </section>
+
+        <section class="mb-20"> <div class="main-video-player">
+                <iframe src="https://player.vimeo.com/video/1137833970?color=9d4edd" allowfullscreen class="w-full h-full border-0"></iframe>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-3 gap-0 mb-12"> <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137836771?autoplay=1&loop=1&muted=1&background=1" class="preview-video" allowfullscreen loading="lazy"></iframe></div>
+            <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137836941?autoplay=1&loop=1&muted=1&background=1" class="preview-video" allowfullscreen loading="lazy"></iframe></div>
+            <div class="preview-container"><iframe src="https://player.vimeo.com/video/1137837010?autoplay=1&loop=1&muted=1&background=1" class="preview-video" allowfullscreen loading="lazy"></iframe></div>
+        </section>
+
+        <section class="mb-20"> <div class="main-video-player"><iframe src="https://player.vimeo.com/video/1137835152?color=a020f0" allowfullscreen class="w-full h-full border-0"></iframe></div>
+        </section>
+
+        <section class="mb-20"> <div class="main-video-player"><iframe src="https://player.vimeo.com/video/1138100193?color=a020f0" allowfullscreen class="w-full h-full border-0"></iframe></div>
+        </section>
+    </section>
+
+    <section id="shortform" class="mb-16 scroll-mt-24">
+        <div class="px-12">
+            <h3 class="text-3xl font-extrabold text-dark-text mb-8 uppercase tracking-wide border-b-4 border-neon-purple-light inline-block pb-2">Short Form</h3>
+        </div>
+        
+        <section class="grid grid-cols-3 gap-0 mb-12"> <div class="preview-container" style="aspect-ratio: 9/16;">
+                <iframe src="https://player.vimeo.com/video/1166299323?color=a020f0" class="preview-video" allow="fullscreen" loading="lazy"></iframe>
+            </div>
+            
+            <div class="preview-container" style="aspect-ratio: 9/16;">
+                <iframe src="https://player.vimeo.com/video/1166305744?color=a020f0" class="preview-video" allow="fullscreen" loading="lazy"></iframe>
+            </div>
+            
+            <div class="preview-container" style="aspect-ratio: 9/16;">
+                 <iframe src="https://player.vimeo.com/video/1166306440?color=a020f0" class="preview-video" allow="fullscreen" loading="lazy"></iframe>
+            </div>
+        </section>
+    </section>
+
+    <main class="bg-white px-12">
+        <section class="pt-4 mt-8">
+            <div class="grid grid-cols-2 gap-8 mb-10">
+                <div>
+                    <h3 class="text-xl font-bold text-dark-text mb-3 uppercase tracking-wider">Tools 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-text-bottom"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </h3>
+                    <div class="space-y-2">
+                        <button class="tool-button bg-adobe-pr"><span class="adobe-logo bg-white text-adobe-pr">Pr</span> Premiere Pro</button>
+                        <button class="tool-button bg-adobe-ae"><span class="adobe-logo bg-white text-adobe-ae">Ae</span> After Effects</button>
+                        <button class="tool-button bg-adobe-ps"><span class="adobe-logo bg-white text-adobe-ps">Ps</span> Photoshop</button>
+                        <button class="tool-button bg-adobe-ai"><span class="adobe-logo bg-white text-adobe-ai">Ai</span> Illustrator</button>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-dark-text mb-3 uppercase tracking-wider">Creative Fields
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-text-bottom"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.7a.8.8 0 0 1 1.2.6v7.4a.8.8 0 0 1-1.2.6L12 15V9l4.2-1.3z"/></svg>
+                    </h3>
+                    <div class="space-y-2">
+                        <button class="tool-button bg-gray-700">video Editing</button>
+                        <button class="tool-button bg-gray-700">Motion Graphics</button>
+                        <button class="tool-button bg-gray-700">3D & Collage Animation</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-light-text leading-relaxed text-base pt-4 border-t border-gray-200">
+                <h2 class="text-xl font-bold text-dark-text mb-3">Project Summary</h2>
+                <p class="mb-4 font-bold text-dark-text">HELLO! Welcome to My Animation Reel</p>
+                <p class="mb-4">This selection of work showcases a range of projects, from motion graphics for ad campaigns to dynamic explainer videos...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="p-10 border-t border-gray-200 text-center text-sm text-light-text">
+        <p>© 2025 Your Name. All Rights Reserved.</p>
+    </footer>
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
